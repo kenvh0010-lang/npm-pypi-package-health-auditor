@@ -1,0 +1,127 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ecosystem": {
+        "type": "string",
+        "title": "Ecosystem"
+      },
+      "name": {
+        "type": "string",
+        "title": "Package"
+      },
+      "latestVersion": {
+        "type": "string",
+        "title": "Latest Version"
+      },
+      "license": {
+        "type": "string",
+        "title": "License"
+      },
+      "lastPublishDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Last Published"
+      },
+      "daysSincePublish": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Days Since Publish"
+      },
+      "deprecated": {
+        "type": "boolean",
+        "title": "Deprecated"
+      },
+      "monthlyDownloads": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Monthly Downloads"
+      },
+      "vulnerabilityCount": {
+        "type": "integer",
+        "title": "CVEs"
+      },
+      "vulnerabilities": {
+        "type": "array",
+        "title": "Vulnerability Details"
+      },
+      "healthScore": {
+        "type": "integer",
+        "title": "Health Score"
+      },
+      "riskLevel": {
+        "type": "string",
+        "title": "Risk Level"
+      },
+      "repositoryUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Repository URL"
+      },
+      "checkedAt": {
+        "type": "string",
+        "title": "Checked At"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "ecosystem",
+          "name",
+          "latestVersion",
+          "healthScore",
+          "riskLevel",
+          "vulnerabilityCount",
+          "deprecated"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ecosystem": {
+            "label": "Ecosystem",
+            "format": "text"
+          },
+          "name": {
+            "label": "Package",
+            "format": "text"
+          },
+          "latestVersion": {
+            "label": "Version",
+            "format": "text"
+          },
+          "healthScore": {
+            "label": "Score",
+            "format": "number"
+          },
+          "riskLevel": {
+            "label": "Risk",
+            "format": "text"
+          },
+          "vulnerabilityCount": {
+            "label": "CVEs",
+            "format": "number"
+          },
+          "deprecated": {
+            "label": "Deprecated",
+            "format": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "npm-pypi-package-health-auditor",
+  "title": "Package Security & Health Auditor",
+  "description": "Audit npm and PyPI packages for CVEs (OSV.dev), deprecation, release recency, downloads, and health scores.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

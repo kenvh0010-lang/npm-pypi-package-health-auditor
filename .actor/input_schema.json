@@ -1,0 +1,44 @@
+{
+  "title": "Package Security & Health Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "packages"
+  ],
+  "properties": {
+    "packages": {
+      "title": "Package names (optionally prefixed with npm: or pypi:)",
+      "type": "array",
+      "description": "List of package names such as npm:lodash, pypi:requests, or bare names using defaultEcosystem.",
+      "editor": "stringList",
+      "prefill": [
+        "npm:lodash",
+        "pypi:requests"
+      ]
+    },
+    "defaultEcosystem": {
+      "title": "Default ecosystem for unprefixed names",
+      "type": "string",
+      "description": "Ecosystem assumed when an entry does not begin with npm: or pypi:.",
+      "enum": [
+        "npm",
+        "PyPI"
+      ],
+      "default": "npm"
+    },
+    "includeVulnerabilities": {
+      "title": "Include OSV.dev vulnerability check",
+      "type": "boolean",
+      "description": "Query api.osv.dev for known security advisories against the latest package version.",
+      "default": true
+    },
+    "maxPackages": {
+      "title": "Max packages per run",
+      "type": "integer",
+      "description": "Maximum number of packages to audit in a single run (1 to 200).",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50
+    }
+  }
+}
